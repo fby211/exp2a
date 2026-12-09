@@ -6,3 +6,19 @@ tmp/
 
 # IDA 数据库
 *.i64
+
+# LaTeX 编译中间文件
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+
+# 旧的 docx 版报告与生成脚本（已改用 LaTeX 模板）
+report/build_report.py
+report/付博宇_202628013229162_ex2A_report.docx
+
+# 提交产物（zip、bundle、打包目录，不属于源码）
+提交材料/
+
+# libc.so.6 与 libc.so 内容完全相同，是重复文件
+input/libc.so.6
