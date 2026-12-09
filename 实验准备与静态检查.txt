@@ -1,0 +1,33 @@
+实验2A准备检查记录
+
+已完成：
+- SSH密钥连接可用。
+- Ubuntu 22.04.5 x86_64；Python 3.10.12；GCC 11.4.0；GDB 12.1。
+- 根分区扩容到59G，可用约39G。
+- python3-venv、python3-dev、build-essential、gcc-multilib、libc6-dev-i386已安装。
+- dpkg --audit无异常输出。
+- 题目副本位于虚拟机 /home/fby/course-ex2a/input。
+- 静态检查结果见 static-inventory.json；NX根据GNU_STACK标记判断，栈保护栏仅表示是否发现__stack_chk_fail符号引用。
+
+材料：
+- ret2text、ret2shellcode、ret2syscall、ret2libc1、ret2libc2、ret2libc3：32位ELF EXEC。
+- level5：64位ELF EXEC；已提供level5.c和level5.py。
+- libc.so与libc.so.6的SHA256完全一致，均为64位glibc 2.23。
+- 附件中的64位libc不能作为6个32位基础题的运行库。
+- 虚拟机系统glibc为2.35；不能假定旧版库的运行行为和系统库相同。
+
+level5源码观察：
+- 局部数组容量128字节，而read请求最多读取512字节，存在越界写入风险。
+- 修复时应将读取上限约束到目标缓冲区容量并检查返回值。
+
+后续报告结构：
+1. 实验目的与环境、材料来源。
+2. ELF与防护机制静态检查。
+3. 基础题逐题记录：条件、原理、本人实际操作记录、结果、失败与排查。
+4. 拓展题：来源、源码分析、实验过程、结果及方法总结；正文超过4页。
+5. 防护机制比较与修复建议。
+6. Git仓库链接与复现环境说明。
+
+状态限制：
+当前完成的是环境与静态检查，尚未完成作业要求的漏洞利用复现；不能将这些检查写成复现成功。
+待实际操作后再加入真实日志、截图及MP4演示。
